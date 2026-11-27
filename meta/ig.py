@@ -3,8 +3,11 @@ Uso: python meta/ig.py post casa|beleza|tech   |   python meta/ig.py numeros
 Precisa do segredo IG_TOKEN (token da API do Instagram com login do Instagram)."""
 import json, os, sys, time, datetime, urllib.request, urllib.parse
 
-API = "https://graph.instagram.com/v23.0"
 TOKEN = os.environ.get("IG_TOKEN", "").strip()
+# Token do login do Instagram começa com "IG"; o do login unificado/empresa (27/11) começa com "EAA".
+TIPO_IG = TOKEN.startswith("IG")
+API = "https://graph.instagram.com/v23.0" if TIPO_IG else "https://graph.facebook.com/v23.0"
+IG_USER_ID = os.environ.get("IG_USER_ID", "17841434513659276")  # @tabaratomel
 AGENDA = "envio/postar/musica/agenda.json"
 LOG = "meta/postados.json"
 BRT = datetime.timezone(datetime.timedelta(hours=-3))
@@ -34,11 +37,20 @@ def salvar(p, obj):
     json.dump(obj, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def quem(campos="username"):
+    """Devolve {'user_id','username',...} da conta, para os 2 tipos de token."""
+    if TIPO_IG:
+        return call("me", {"fields": "user_id," + campos})
+    r = call(IG_USER_ID, {"fields": campos})
+    r["user_id"] = IG_USER_ID
+    return r
+
+
 def postar(tema):
     hoje = datetime.datetime.now(BRT).date().isoformat()
     log = ler(LOG, [])
     feitos = {x["video_url"] for x in log}
-    eu = call("me", {"fields": "user_id,username"})
+    eu = quem("username")
     uid = eu["user_id"]
     itens = [x for x in ler(AGENDA, []) if x.get("data") == hoje
              and x.get("tema", "casa") == tema and x.get("conta", "tabaratomel") == "tabaratomel"]
@@ -65,7 +77,7 @@ def postar(tema):
 
 
 def numeros():
-    eu = call("me", {"fields": "user_id,username,followers_count,media_count"})
+    eu = quem("username,followers_count,media_count")
     hoje = datetime.datetime.now(BRT).date()
     desde = hoje - datetime.timedelta(days=7)
     reels, url, p = [], f"{eu['user_id']}/media", {"fields": "id,caption,media_product_type,timestamp,permalink,comments_count,like_count", "limit": 50}
@@ -88,9 +100,10 @@ def numeros():
            "seguidores_hoje": eu.get("followers_count"), "seguidores_antes": ant, "reels": reels}
     salvar(f"meta/numeros/{hoje.isoformat()}.json", out)
     # renova o token (vale 60 dias; renovar toda semana mantém vivo)
-    try:
+    if TIPO_IG:
+      try:
         call("https://graph.instagram.com/refresh_access_token", {"grant_type": "ig_refresh_token"})
-    except SystemExit as e:
+      except SystemExit as e:
         print("Aviso: não renovou o token:", e)
     print(f"{len(reels)} Reels salvos em meta/numeros/{hoje.isoformat()}.json")
 
@@ -98,4 +111,10 @@ def numeros():
 if __name__ == "__main__":
     if not TOKEN:
         print("Sem IG_TOKEN ainda: falta a Sara autorizar o app da Meta. Nada feito."); sys.exit(0)
-    postar(sys.argv[2]) if sys.argv[1] == "post" else numeros()
+    if sys.argv[1] == "teste":
+        eu = quem("username,followers_count,media_count")
+        print(f"Chave OK: @{eu['username']} · {eu.get('followers_count')} seguidores · {eu.get('media_count')} posts · tipo {'IG' if TIPO_IG else 'empresa'}")
+    elif sys.argv[1] == "post":
+        postar(sys.argv[2])
+    else:
+        numeros()

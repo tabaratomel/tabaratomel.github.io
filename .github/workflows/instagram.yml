@@ -7,7 +7,7 @@ on:
     - cron: "0 11 * * 5"    # sexta 8h — números da semana
   workflow_dispatch:
     inputs:
-      acao: {description: "post casa | post beleza | post tech | numeros", default: "numeros"}
+      acao: {description: "teste | post casa | post beleza | post tech | numeros", default: "teste"}
 permissions:
   contents: write
 concurrency: instagram
