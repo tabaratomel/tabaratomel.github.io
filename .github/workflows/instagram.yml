@@ -1,0 +1,36 @@
+name: Instagram pela Meta
+on:
+  schedule:
+    - cron: "30 12 * * *"   # 9h30 Brasília — casa
+    - cron: "30 16 * * *"   # 13h30 — beleza
+    - cron: "30 22 * * *"   # 19h30 — tech
+    - cron: "0 11 * * 5"    # sexta 8h — números da semana
+  workflow_dispatch:
+    inputs:
+      acao: {description: "post casa | post beleza | post tech | numeros", default: "numeros"}
+permissions:
+  contents: write
+concurrency: instagram
+jobs:
+  rodar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Escolher a ação
+        id: a
+        run: |
+          case "${{ github.event.schedule }}" in
+            "30 12 * * *") echo "acao=post casa" >> $GITHUB_OUTPUT ;;
+            "30 16 * * *") echo "acao=post beleza" >> $GITHUB_OUTPUT ;;
+            "30 22 * * *") echo "acao=post tech" >> $GITHUB_OUTPUT ;;
+            "0 11 * * 5")  echo "acao=numeros" >> $GITHUB_OUTPUT ;;
+            *) echo "acao=${{ github.event.inputs.acao }}" >> $GITHUB_OUTPUT ;;
+          esac
+      - name: Rodar
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python meta/ig.py ${{ steps.a.outputs.acao }}
+      - name: Guardar registro
+        run: |
+          git config user.name "TaBarato.Mel robô"; git config user.email "actions@github.com"
+          git add meta/ && git diff --cached --quiet || (git commit -m "Instagram: ${{ steps.a.outputs.acao }}" && git pull --rebase -q && git push)

@@ -1,0 +1,101 @@
+"""TaBarato.Mel — posta os Reels da agenda e lê os números pelo app oficial da Meta.
+Uso: python meta/ig.py post casa|beleza|tech   |   python meta/ig.py numeros
+Precisa do segredo IG_TOKEN (token da API do Instagram com login do Instagram)."""
+import json, os, sys, time, datetime, urllib.request, urllib.parse
+
+API = "https://graph.instagram.com/v23.0"
+TOKEN = os.environ.get("IG_TOKEN", "").strip()
+AGENDA = "envio/postar/musica/agenda.json"
+LOG = "meta/postados.json"
+BRT = datetime.timezone(datetime.timedelta(hours=-3))
+
+
+def call(path, params=None, post=False):
+    params = dict(params or {}, access_token=TOKEN)
+    data = urllib.parse.urlencode(params)
+    url = path if path.startswith("http") else f"{API}/{path}"
+    req = urllib.request.Request(url, data=data.encode() if post else None) if post else urllib.request.Request(f"{url}?{data}")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"Erro da Meta em {path}: {e.read().decode()[:500]}")
+
+
+def ler(p, padrao):
+    try:
+        return json.load(open(p, encoding="utf-8"))
+    except FileNotFoundError:
+        return padrao
+
+
+def salvar(p, obj):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    json.dump(obj, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def postar(tema):
+    hoje = datetime.datetime.now(BRT).date().isoformat()
+    log = ler(LOG, [])
+    feitos = {x["video_url"] for x in log}
+    eu = call("me", {"fields": "user_id,username"})
+    uid = eu["user_id"]
+    itens = [x for x in ler(AGENDA, []) if x.get("data") == hoje
+             and x.get("tema", "casa") == tema and x.get("conta", "tabaratomel") == "tabaratomel"]
+    if not itens:
+        print(f"Nada na agenda para {hoje} ({tema}).")
+    for x in itens:
+        if x["video_url"] in feitos:
+            print("Já postado:", x["video_url"]); continue
+        p = {"media_type": "REELS", "video_url": x["video_url"], "caption": x["legenda"], "share_to_feed": "true"}
+        if x.get("cover_url"):
+            p["cover_url"] = x["cover_url"]
+        cid = call(f"{uid}/media", p, post=True)["id"]
+        for _ in range(60):
+            st = call(cid, {"fields": "status_code,status"})
+            if st.get("status_code") == "FINISHED":
+                break
+            if st.get("status_code") == "ERROR":
+                raise SystemExit(f"Meta recusou o vídeo {x['video_url']}: {st}")
+            time.sleep(10)
+        mid = call(f"{uid}/media_publish", {"creation_id": cid}, post=True)["id"]
+        log.append({"data": hoje, "tema": tema, "video_url": x["video_url"], "media_id": mid, "conta": eu["username"]})
+        salvar(LOG, log)
+        print(f"Postado {tema} {hoje}: {mid}")
+
+
+def numeros():
+    eu = call("me", {"fields": "user_id,username,followers_count,media_count"})
+    hoje = datetime.datetime.now(BRT).date()
+    desde = hoje - datetime.timedelta(days=7)
+    reels, url, p = [], f"{eu['user_id']}/media", {"fields": "id,caption,media_product_type,timestamp,permalink,comments_count,like_count", "limit": 50}
+    while url:
+        r = call(url, p); p = {}
+        parar = False
+        for m in r.get("data", []):
+            d = datetime.datetime.fromisoformat(m["timestamp"].replace("+0000", "+00:00")).astimezone(BRT).date()
+            if d < desde:
+                parar = True; break
+            if m.get("media_product_type") == "REELS":
+                ins = call(f"{m['id']}/insights", {"metric": "views,reach,saved,comments,shares,ig_reels_avg_watch_time"})
+                m["numeros"] = {i["name"]: i["values"][0]["value"] for i in ins.get("data", [])}
+                m["data"] = d.isoformat()
+                reels.append(m)
+        url = None if parar else r.get("paging", {}).get("next")
+    ant = ler("meta/seguidores.json", {})
+    salvar("meta/seguidores.json", dict(ant, **{hoje.isoformat(): eu.get("followers_count")}))
+    out = {"conta": eu["username"], "de": desde.isoformat(), "ate": hoje.isoformat(),
+           "seguidores_hoje": eu.get("followers_count"), "seguidores_antes": ant, "reels": reels}
+    salvar(f"meta/numeros/{hoje.isoformat()}.json", out)
+    # renova o token (vale 60 dias; renovar toda semana mantém vivo)
+    try:
+        call("https://graph.instagram.com/refresh_access_token", {"grant_type": "ig_refresh_token"})
+    except SystemExit as e:
+        print("Aviso: não renovou o token:", e)
+    print(f"{len(reels)} Reels salvos em meta/numeros/{hoje.isoformat()}.json")
+
+
+if __name__ == "__main__":
+    if not TOKEN:
+        print("Sem IG_TOKEN ainda: falta a Sara autorizar o app da Meta. Nada feito."); sys.exit(0)
+    postar(sys.argv[2]) if sys.argv[1] == "post" else numeros()
