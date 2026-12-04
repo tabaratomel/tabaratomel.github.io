@@ -47,15 +47,26 @@ def quem(campos="username"):
 
 
 def postar(tema):
-    hoje = datetime.datetime.now(BRT).date().isoformat()
+    agora = datetime.datetime.now(BRT)
+    hoje = agora.date().isoformat()
+    ontem = (agora.date() - datetime.timedelta(days=1)).isoformat()
     log = ler(LOG, [])
     feitos = {x["video_url"] for x in log}
+    # O GitHub atrasa rodadas agendadas (já chegou a 13 h). Por isso:
+    # - o de ontem que ficou para trás sai primeiro (recuperação);
+    # - o de hoje só sai a partir de 30 min antes do horário do tema;
+    # - 1 Reel por rodada (as rodadas reserva pegam o que faltar).
+    hora_tema = {"casa": 9.5, "beleza": 13.5, "tech": 19.5}.get(tema, 0)
+    hoje_liberado = agora.hour + agora.minute / 60 >= hora_tema - 0.5
+    itens = sorted([x for x in ler(AGENDA, [])
+                    if x.get("tema", "casa") == tema and x.get("conta", "tabaratomel") == "tabaratomel"
+                    and (x.get("data") == ontem or (x.get("data") == hoje and hoje_liberado))
+                    and x["video_url"] not in feitos], key=lambda x: x["data"])[:1]
+    if not itens:
+        print(f"Nada pendente na agenda para {hoje} ({tema}).")
+        return
     eu = quem("username")
     uid = eu["user_id"]
-    itens = [x for x in ler(AGENDA, []) if x.get("data") == hoje
-             and x.get("tema", "casa") == tema and x.get("conta", "tabaratomel") == "tabaratomel"]
-    if not itens:
-        print(f"Nada na agenda para {hoje} ({tema}).")
     for x in itens:
         if x["video_url"] in feitos:
             print("Já postado:", x["video_url"]); continue
@@ -89,8 +100,12 @@ def numeros():
             if d < desde:
                 parar = True; break
             if m.get("media_product_type") == "REELS":
-                ins = call(f"{m['id']}/insights", {"metric": "views,reach,saved,comments,shares,ig_reels_avg_watch_time"})
-                m["numeros"] = {i["name"]: i["values"][0]["value"] for i in ins.get("data", [])}
+                try:
+                    ins = call(f"{m['id']}/insights", {"metric": "views,reach,saved,comments,shares,ig_reels_avg_watch_time"})
+                    m["numeros"] = {i["name"]: i["values"][0]["value"] for i in ins.get("data", [])}
+                except SystemExit as e:
+                    # sem permissão de insights no app: guarda só curtidas e comentários
+                    m["numeros"] = {"sem_insights": str(e)[:200]}
                 m["data"] = d.isoformat()
                 reels.append(m)
         url = None if parar else r.get("paging", {}).get("next")

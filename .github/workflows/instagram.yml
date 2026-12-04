@@ -4,7 +4,11 @@ on:
     - cron: "30 12 * * *"   # 9h30 Brasília — casa
     - cron: "30 16 * * *"   # 13h30 — beleza
     - cron: "30 22 * * *"   # 19h30 — tech
+    - cron: "15 14 * * *"   # 11h15 — reserva casa (se a das 9h30 atrasou/falhou)
+    - cron: "15 18 * * *"   # 15h15 — reserva beleza
+    - cron: "15 0 * * *"    # 21h15 — reserva tech
     - cron: "0 11 * * 5"    # sexta 8h — números da semana
+    - cron: "0 15 * * 5"    # sexta 12h — reserva dos números
   workflow_dispatch:
     inputs:
       acao: {description: "teste | post casa | post beleza | post tech | numeros", default: "teste"}
@@ -23,7 +27,11 @@ jobs:
             "30 12 * * *") echo "acao=post casa" >> $GITHUB_OUTPUT ;;
             "30 16 * * *") echo "acao=post beleza" >> $GITHUB_OUTPUT ;;
             "30 22 * * *") echo "acao=post tech" >> $GITHUB_OUTPUT ;;
+            "15 14 * * *") echo "acao=post casa" >> $GITHUB_OUTPUT ;;
+            "15 18 * * *") echo "acao=post beleza" >> $GITHUB_OUTPUT ;;
+            "15 0 * * *")  echo "acao=post tech" >> $GITHUB_OUTPUT ;;
             "0 11 * * 5")  echo "acao=numeros" >> $GITHUB_OUTPUT ;;
+            "0 15 * * 5")  echo "acao=numeros" >> $GITHUB_OUTPUT ;;
             *) echo "acao=${{ github.event.inputs.acao }}" >> $GITHUB_OUTPUT ;;
           esac
       - name: Rodar
