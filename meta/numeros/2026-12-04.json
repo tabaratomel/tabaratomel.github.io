@@ -3,7 +3,9 @@
  "de": "2026-11-27",
  "ate": "2026-12-04",
  "seguidores_hoje": 2,
- "seguidores_antes": {},
+ "seguidores_antes": {
+  "2026-12-04": 2
+ },
  "reels": [
   {
    "id": "18136119553666559",
@@ -14,7 +16,7 @@
    "permalink": "https://www.instagram.com/reel/DgiM8ypS8qC/",
    "timestamp": "2026-12-04T17:07:12+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18136119553666559/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ACrTTAZbNY-qkFI0-1TeWNi\"}}"
+    "sem_insights": "Erro da Meta em 18136119553666559/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AVOuz99LGz6QO-f_KDWlnoK\"}}"
    },
    "data": "2026-12-04"
   },
@@ -27,7 +29,7 @@
    "permalink": "https://www.instagram.com/reel/DgY8jpdiAVf/",
    "timestamp": "2026-12-01T02:50:44+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18648584797042134/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A7lbVtsdFuLJ5hImqqyhiZJ\"}}"
+    "sem_insights": "Erro da Meta em 18648584797042134/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A96D4bakmuU-96L4x2H33qB\"}}"
    },
    "data": "2026-11-30"
   },
@@ -40,7 +42,7 @@
    "permalink": "https://www.instagram.com/reel/DgYe4i2z_yf/",
    "timestamp": "2026-11-30T22:31:05+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18477265513185195/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AWXPEBT86nLthHcrwxxYGU7\"}}"
+    "sem_insights": "Erro da Meta em 18477265513185195/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AT-hQ6Ei5RcjhJSGlbjg4O_\"}}"
    },
    "data": "2026-11-30"
   },
@@ -53,7 +55,7 @@
    "permalink": "https://www.instagram.com/reel/DgX1nhETEVr/",
    "timestamp": "2026-11-30T16:30:32+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18106146539421027/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A_3JNfe6f0xMcbB6VHCa9IJ\"}}"
+    "sem_insights": "Erro da Meta em 18106146539421027/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ao_IDZRxt7PSXj_6lXclwBO\"}}"
    },
    "data": "2026-11-30"
   },
@@ -66,7 +68,7 @@
    "permalink": "https://www.instagram.com/reel/DgXaIsZFxJH/",
    "timestamp": "2026-11-30T12:30:26+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18056431487808091/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AxiQXRGnPCNWTorcJQkZkz-\"}}"
+    "sem_insights": "Erro da Meta em 18056431487808091/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A7Px4Toe28xpXPDPRxoqB10\"}}"
    },
    "data": "2026-11-30"
   },
@@ -79,7 +81,7 @@
    "permalink": "https://www.instagram.com/reel/DgWdjd9T5bH/",
    "timestamp": "2026-11-30T03:41:23+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 17982405222149276/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AydqrHoRJBxLc-Lhki_0so1\"}}"
+    "sem_insights": "Erro da Meta em 17982405222149276/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A71yRiXT0lwtOb8YGJsaLR-\"}}"
    },
    "data": "2026-11-30"
   },
@@ -92,7 +94,7 @@
    "permalink": "https://www.instagram.com/reel/DgV8CCpTxes/",
    "timestamp": "2026-11-29T22:48:17+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 17968730013079140/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AEj07qyBulPPyv9qyvQ6o5h\"}}"
+    "sem_insights": "Erro da Meta em 17968730013079140/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATx0QbtOcDdVTPUVSOrFuF-\"}}"
    },
    "data": "2026-11-29"
   },
@@ -105,7 +107,7 @@
    "permalink": "https://www.instagram.com/reel/DgV6DnYNL7Y/",
    "timestamp": "2026-11-29T22:30:47+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18039282299911641/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A1nFkLl5Hq26VC6bBB9OlWN\"}}"
+    "sem_insights": "Erro da Meta em 18039282299911641/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AuDrp54ApctkIIuh7gDM2HU\"}}"
    },
    "data": "2026-11-29"
   },
@@ -118,7 +120,7 @@
    "permalink": "https://www.instagram.com/reel/DgVuI1IhYbH/",
    "timestamp": "2026-11-29T20:47:11+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18115609475622269/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Ai5NEBAZyf3BeeoXMAA3Wu4\"}}"
+    "sem_insights": "Erro da Meta em 18115609475622269/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A_652BKz59cYCBNrKtLQ11y\"}}"
    },
    "data": "2026-11-29"
   },
@@ -131,7 +133,7 @@
    "permalink": "https://www.instagram.com/reel/DgVQ4rFo4wQ/",
    "timestamp": "2026-11-29T16:31:06+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18093527429250929/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A6Unq5xvOwF6w5KhS0D0adL\"}}"
+    "sem_insights": "Erro da Meta em 18093527429250929/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AHN181MSVYkciyCpT85xrOP\"}}"
    },
    "data": "2026-11-29"
   },
@@ -144,7 +146,7 @@
    "permalink": "https://www.instagram.com/reel/DgU1aaHCtX3/",
    "timestamp": "2026-11-29T12:31:06+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18149819833597411/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A6RQ4gwtNWmfnunHCiY4UyQ\"}}"
+    "sem_insights": "Erro da Meta em 18149819833597411/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AH0VeiK-pDfUNUxBv5bRlah\"}}"
    },
    "data": "2026-11-29"
   },
@@ -157,7 +159,7 @@
    "permalink": "https://www.instagram.com/reel/DgT1eBQyz0I/",
    "timestamp": "2026-11-29T03:12:39+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18123424379055374/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A7DFX2-RrQ-MVdHJ1NZGFbz\"}}"
+    "sem_insights": "Erro da Meta em 18123424379055374/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AuQQit_I8eoPtvKrOrxyC0f\"}}"
    },
    "data": "2026-11-29"
   },
@@ -170,7 +172,7 @@
    "permalink": "https://www.instagram.com/reel/DgTVohfyL-A/",
    "timestamp": "2026-11-28T22:34:26+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18117453584157355/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AM5dxPFg4_JEaqjw1HdDf93\"}}"
+    "sem_insights": "Erro da Meta em 18117453584157355/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AzAM6GFaPlOfz3nr9DV6lMg\"}}"
    },
    "data": "2026-11-28"
   },
@@ -183,7 +185,7 @@
    "permalink": "https://www.instagram.com/reel/DgTVSOnBYBT/",
    "timestamp": "2026-11-28T22:31:00+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18029989244867683/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AXkJwCp8KC-TY-HJw05FUIb\"}}"
+    "sem_insights": "Erro da Meta em 18029989244867683/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AukxJVJ4Oen7TgKWkC3aLY2\"}}"
    },
    "data": "2026-11-28"
   },
@@ -196,7 +198,7 @@
    "permalink": "https://www.instagram.com/reel/DgTG--6tP7Z/",
    "timestamp": "2026-11-28T20:26:19+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18483784252112023/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AiXe4Ys83O42odZPDM26RGh\"}}"
+    "sem_insights": "Erro da Meta em 18483784252112023/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AQU3_VdgOHusXYYUD8HYPvG\"}}"
    },
    "data": "2026-11-28"
   },
@@ -209,7 +211,7 @@
    "permalink": "https://www.instagram.com/reel/DgSsHCbBUmf/",
    "timestamp": "2026-11-28T16:31:17+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18431634436149733/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATI6htvQEpSsGHzvtkOyQlz\"}}"
+    "sem_insights": "Erro da Meta em 18431634436149733/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"A6z5cswWynp4ZUf6U3y0SPe\"}}"
    },
    "data": "2026-11-28"
   },
@@ -222,7 +224,7 @@
    "permalink": "https://www.instagram.com/reel/DgSQmTQxF-6/",
    "timestamp": "2026-11-28T12:30:51+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18397294528166354/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AhKBDJrjpjGiklclwB6-TTe\"}}"
+    "sem_insights": "Erro da Meta em 18397294528166354/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AdOZIAfG6dMGIsNJOsF-k_i\"}}"
    },
    "data": "2026-11-28"
   },
@@ -235,7 +237,7 @@
    "permalink": "https://www.instagram.com/reel/DgRXQXPh_YX/",
    "timestamp": "2026-11-28T04:10:09+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18101022473395992/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AAVIWXLuYlyfZ1FcB4pXS__\"}}"
+    "sem_insights": "Erro da Meta em 18101022473395992/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ACZdxieUeGF3-pfA5S6kazs\"}}"
    },
    "data": "2026-11-28"
   },
@@ -248,7 +250,7 @@
    "permalink": "https://www.instagram.com/reel/DgQ76h1ptTw/",
    "timestamp": "2026-11-28T00:11:08+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18122913043753042/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ATsn0Z_-Br8JEFtvpZu387I\"}}"
+    "sem_insights": "Erro da Meta em 18122913043753042/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArZVQZlQvJpvHTor-1IirDd\"}}"
    },
    "data": "2026-11-27"
   },
@@ -261,7 +263,7 @@
    "permalink": "https://www.instagram.com/reel/DgQwg5CIaqO/",
    "timestamp": "2026-11-27T22:31:14+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 17950380627358511/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"APOC-g2FcjVOKIr-V2JjKL-\"}}"
+    "sem_insights": "Erro da Meta em 17950380627358511/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AJeDL5ct-rw9ISdAn-V5qLt\"}}"
    },
    "data": "2026-11-27"
   },
@@ -274,7 +276,7 @@
    "permalink": "https://www.instagram.com/reel/DgQHP-Ah8XQ/",
    "timestamp": "2026-11-27T16:30:42+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18128426764957348/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AGldu9pkmdfsbjGV25ziHgs\"}}"
+    "sem_insights": "Erro da Meta em 18128426764957348/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"Awz-NQtFhlUPK6EWPOq2qcE\"}}"
    },
    "data": "2026-11-27"
   },
@@ -287,7 +289,7 @@
    "permalink": "https://www.instagram.com/reel/DgPr0ZwzbUZ/",
    "timestamp": "2026-11-27T12:31:06+0000",
    "numeros": {
-    "sem_insights": "Erro da Meta em 18110183899973928/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"AS0VqjUQr2ebJnFPdAySRYD\"}}"
+    "sem_insights": "Erro da Meta em 18110183899973928/insights: {\"error\":{\"message\":\"(#10) Application does not have permission for this action\",\"code\":10,\"type\":\"OAuthException\",\"fbtrace_id\":\"ArUnt13aXNrUxn8iB2go8PA\"}}"
    },
    "data": "2026-11-27"
   }
