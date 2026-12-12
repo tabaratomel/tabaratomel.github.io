@@ -11,7 +11,7 @@ on:
     - cron: "0 15 * * 5"    # sexta 12h — reserva dos números
   workflow_dispatch:
     inputs:
-      acao: {description: "teste | post casa | post beleza | post tech | numeros", default: "teste"}
+      acao: {description: "teste | post casa | post beleza | post tech | numeros | prova AAAA-MM-DD AAAA-MM-DD", default: "teste"}
 permissions:
   contents: write
 concurrency: instagram

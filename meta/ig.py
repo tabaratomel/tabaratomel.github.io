@@ -1,5 +1,5 @@
 """TaBarato.Mel — posta os Reels da agenda e lê os números pelo app oficial da Meta.
-Uso: python meta/ig.py post casa|beleza|tech   |   python meta/ig.py numeros
+Uso: python meta/ig.py post casa|beleza|tech   |   python meta/ig.py numeros   |   python meta/ig.py prova AAAA-MM-DD AAAA-MM-DD
 Precisa do segredo IG_TOKEN (token da API do Instagram com login do Instagram)."""
 import json, os, sys, time, datetime, urllib.request, urllib.parse
 
@@ -46,6 +46,46 @@ def quem(campos="username"):
     return r
 
 
+def esperar(cid, nome):
+    for _ in range(60):
+        st = call(cid, {"fields": "status_code,status"})
+        if st.get("status_code") == "FINISHED":
+            return cid
+        if st.get("status_code") == "ERROR":
+            raise SystemExit(f"Meta recusou {nome}: {st}")
+        time.sleep(10)
+    raise SystemExit(f"Meta demorou demais para preparar {nome}")
+
+
+def montar(uid, x):
+    """Cria o contêiner pronto para publicar. tipo: reel (padrão) | carrossel (até 10 itens, jpg/mp4) | story (jpg ou mp4)."""
+    tipo = x.get("tipo", "reel")
+    if tipo == "carrossel":
+        filhos = []
+        for u in x["itens"][:10]:
+            p = {"is_carousel_item": "true"}
+            p.update({"media_type": "VIDEO", "video_url": u} if u.endswith(".mp4") else {"image_url": u})
+            filhos.append(esperar(call(f"{uid}/media", p, post=True)["id"], u))
+        p = {"media_type": "CAROUSEL", "children": ",".join(filhos), "caption": x["legenda"]}
+    elif tipo == "story":
+        u = x["video_url"]
+        p = {"media_type": "STORIES"}
+        p.update({"video_url": u} if u.endswith(".mp4") else {"image_url": u})
+    else:
+        p = {"media_type": "REELS", "video_url": x["video_url"], "caption": x["legenda"], "share_to_feed": "true"}
+        if x.get("cover_url"):
+            p["cover_url"] = x["cover_url"]
+    return esperar(call(f"{uid}/media", p, post=True)["id"], x["video_url"])
+
+
+def prova(de, ate):
+    """Monta os contêineres de carrossel e story entre as datas SEM publicar (só confere se a Meta aceita)."""
+    uid = quem("username")["user_id"]
+    for x in ler(AGENDA, []):
+        if de <= x.get("data", "") <= ate and x.get("tipo", "reel") != "reel":
+            print("OK (não publicado):", x["data"], x["tipo"], montar(uid, x))
+
+
 def postar(tema):
     agora = datetime.datetime.now(BRT)
     hoje = agora.date().isoformat()
@@ -70,17 +110,7 @@ def postar(tema):
     for x in itens:
         if x["video_url"] in feitos:
             print("Já postado:", x["video_url"]); continue
-        p = {"media_type": "REELS", "video_url": x["video_url"], "caption": x["legenda"], "share_to_feed": "true"}
-        if x.get("cover_url"):
-            p["cover_url"] = x["cover_url"]
-        cid = call(f"{uid}/media", p, post=True)["id"]
-        for _ in range(60):
-            st = call(cid, {"fields": "status_code,status"})
-            if st.get("status_code") == "FINISHED":
-                break
-            if st.get("status_code") == "ERROR":
-                raise SystemExit(f"Meta recusou o vídeo {x['video_url']}: {st}")
-            time.sleep(10)
+        cid = montar(uid, x)
         mid = call(f"{uid}/media_publish", {"creation_id": cid}, post=True)["id"]
         log.append({"data": hoje, "tema": tema, "video_url": x["video_url"], "media_id": mid, "conta": eu["username"]})
         salvar(LOG, log)
@@ -129,6 +159,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "teste":
         eu = quem("username,followers_count,media_count")
         print(f"Chave OK: @{eu['username']} · {eu.get('followers_count')} seguidores · {eu.get('media_count')} posts · tipo {'IG' if TIPO_IG else 'empresa'}")
+    elif sys.argv[1] == "prova":
+        prova(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "post":
         postar(sys.argv[2])
     else:
